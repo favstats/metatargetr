@@ -66,4 +66,5 @@ simplified data frame or list indicating the absence of data.
 ``` r
 insights <- get_page_insights(pageid="123456789", timeframe="LAST_30_DAYS", lang="en-GB", iso2c="US",
                               include_info=c("page_info", "targeting_info"), join_info=TRUE)
+#> Error in stringr::str_split_1(., "(?<=\\})\\s*(?=\\{)"): `string` must be a single string, not a character `NA`.
 ```

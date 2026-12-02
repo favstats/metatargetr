@@ -103,7 +103,7 @@
   ([\#1](https://github.com/favstats/metatargetr/issues/1)).
 
 - Fixed [`detectmysnap()`](../reference/detectmysnap.md) passing NA to
-  [`jsonlite::fromJSON()`](https://jeroen.r-universe.dev/jsonlite/reference/fromJSON.html)
+  [`jsonlite::fromJSON()`](https://rdrr.io/pkg/jsonlite/man/fromJSON.html)
   when the wrong script tag was selected. Added input validation at
   every step (NA/NULL/empty checks, split result check, regex match
   check, pre-parse check) so failures produce clear error messages
