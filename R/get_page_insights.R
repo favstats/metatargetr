@@ -315,23 +315,25 @@ get_page_info_db <- function(iso2c, verbose = TRUE) {
     stop("Please provide a valid ISO2C country code, e.g., 'DE', 'FR', 'US'.")
   }
 
-  # Construct URL
-  url <- sprintf(
-    "https://github.com/favstats/meta_ad_targeting/releases/download/MetaPageInfos/%s-page_info.parquet",
-    iso2c
+  # Construct candidate URLs (active PageInfo first, May 2025 MetaPageInfos archive fallback)
+  urls <- c(
+    sprintf("https://github.com/favstats/meta_ad_targeting/releases/download/PageInfo/%s-page_info.parquet", iso2c),
+    sprintf("https://github.com/favstats/meta_ad_targeting/releases/download/MetaPageInfos/%s-page_info.parquet", iso2c)
   )
 
-  # Try to read
-  if (verbose) message("Downloading: ", url)
+  for (url in urls) {
+    if (verbose) message("Downloading: ", url)
+    res <- tryCatch({
+      df <- arrow::read_parquet(url)
+      dplyr::mutate(df, country_code = iso2c)
+    }, error = function(e) NULL)
+    if (!is.null(res)) {
+      return(res)
+    }
+  }
 
-  tryCatch({
-    df <- arrow::read_parquet(url)
-    dplyr::mutate(df, country_code = iso2c)
-  },
-  error = function(e) {
-    if (verbose) message("No data found for ", iso2c, ". Returning placeholder.")
-    tibble::tibble(country_code = iso2c, no_data = TRUE)
-  })
+  if (verbose) message("No data found for ", iso2c, ". Returning placeholder.")
+  tibble::tibble(country_code = iso2c, no_data = TRUE)
 }
 
 
