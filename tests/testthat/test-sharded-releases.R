@@ -55,3 +55,29 @@ test_that("parse_targeting_metadata_html parses dates cleanly without separate w
   expect_equal(unique(out$tframe), "last_7_days")
   expect_equal(out$ds, c("2025-07-07", "2025-07-06"))
 })
+
+test_that("get_additional_page_info_db tries -additional-page_info before -page_info fallback", {
+  skip_if_not_installed("arrow")
+  seen_urls <- character()
+  testthat::local_mocked_bindings(
+    read_parquet = function(file, ...) {
+      seen_urls <<- c(seen_urls, file)
+      if (grepl("RO-additional-page_info\\.parquet$", file)) {
+        stop("HTTP 404 Not Found")
+      }
+      tibble::tibble(page_id = "123", adArchiveID = "999")
+    },
+    .package = "arrow"
+  )
+
+  res <- get_additional_page_info_db("RO", verbose = FALSE)
+  expect_equal(
+    seen_urls,
+    c(
+      "https://github.com/favstats/meta_ad_targeting/releases/download/AdditionalPageInfo/RO-additional-page_info.parquet",
+      "https://github.com/favstats/meta_ad_targeting/releases/download/AdditionalPageInfo/RO-page_info.parquet"
+    )
+  )
+  expect_equal(res$country_code, "RO")
+  expect_equal(res$page_id, "123")
+})
