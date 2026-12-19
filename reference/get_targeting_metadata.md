@@ -39,18 +39,18 @@ including file names, sizes, timestamps, and tags.
 # Retrieve metadata for Germany for the last 30 days
 metadata <- get_targeting_metadata("DE", "30")
 print(metadata)
-#> # A tibble: 929 × 3
+#> # A tibble: 930 × 3
 #>    cntry ds         tframe      
 #>    <chr> <chr>      <chr>       
-#>  1 DE    2026-11-29 last_30_days
-#>  2 DE    2026-11-28 last_30_days
-#>  3 DE    2026-11-27 last_30_days
-#>  4 DE    2026-11-26 last_30_days
-#>  5 DE    2026-11-25 last_30_days
-#>  6 DE    2026-11-24 last_30_days
-#>  7 DE    2026-11-23 last_30_days
-#>  8 DE    2026-11-22 last_30_days
-#>  9 DE    2026-11-21 last_30_days
-#> 10 DE    2026-11-20 last_30_days
-#> # ℹ 919 more rows
+#>  1 DE    2026-11-30 last_30_days
+#>  2 DE    2026-11-29 last_30_days
+#>  3 DE    2026-11-28 last_30_days
+#>  4 DE    2026-11-27 last_30_days
+#>  5 DE    2026-11-26 last_30_days
+#>  6 DE    2026-11-25 last_30_days
+#>  7 DE    2026-11-24 last_30_days
+#>  8 DE    2026-11-23 last_30_days
+#>  9 DE    2026-11-22 last_30_days
+#> 10 DE    2026-11-21 last_30_days
+#> # ℹ 920 more rows
 ```

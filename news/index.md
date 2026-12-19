@@ -1,5 +1,30 @@
 # Changelog
 
+## metatargetr 0.0.13
+
+### Bug fixes
+
+- Updated
+  [`get_additional_page_info_db()`](../reference/get_additional_page_info_db.md)
+  to try `<ISO2>-additional-page_info.parquet` before falling back to
+  `<ISO2>-page_info.parquet` under the `AdditionalPageInfo` release.
+
+## metatargetr 0.0.12
+
+### Improvements
+
+- Added support for year-sharded GitHub release tags (e.g.,
+  `US-last_7_days-2026`, `US-last_30_days-2026`, `US-last_90_days-2026`)
+  in [`get_targeting_db()`](../reference/get_targeting_db.md),
+  [`get_report_db()`](../reference/get_report_db.md), and
+  [`get_targeting_metadata()`](../reference/get_targeting_metadata.md),
+  with fallback to legacy unsharded tags so historical and recent dates
+  both resolve seamlessly.
+
+- Updated [`get_page_info_db()`](../reference/get_page_info_db.md) to
+  read from the active `PageInfo` release before falling back to the May
+  2025 `MetaPageInfos` archive.
+
 ## metatargetr 0.0.11
 
 ### Bug fixes

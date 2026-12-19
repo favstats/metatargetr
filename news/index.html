@@ -40,6 +40,21 @@
     </div>
 
     <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.0.13" id="metatargetr-0013">metatargetr 0.0.13<a class="anchor" aria-label="anchor" href="#metatargetr-0013"></a></h2>
+<div class="section level3">
+<h3 id="bug-fixes-0-0-13">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-0-13"></a></h3>
+<ul><li>Updated <code><a href="../reference/get_additional_page_info_db.html">get_additional_page_info_db()</a></code> to try <code>&lt;ISO2&gt;-additional-page_info.parquet</code> before falling back to <code>&lt;ISO2&gt;-page_info.parquet</code> under the <code>AdditionalPageInfo</code> release.</li>
+</ul></div>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.0.12" id="metatargetr-0012">metatargetr 0.0.12<a class="anchor" aria-label="anchor" href="#metatargetr-0012"></a></h2>
+<div class="section level3">
+<h3 id="improvements-0-0-12">Improvements<a class="anchor" aria-label="anchor" href="#improvements-0-0-12"></a></h3>
+<ul><li><p>Added support for year-sharded GitHub release tags (e.g., <code>US-last_7_days-2026</code>, <code>US-last_30_days-2026</code>, <code>US-last_90_days-2026</code>) in <code><a href="../reference/get_targeting_db.html">get_targeting_db()</a></code>, <code><a href="../reference/get_report_db.html">get_report_db()</a></code>, and <code><a href="../reference/get_targeting_metadata.html">get_targeting_metadata()</a></code>, with fallback to legacy unsharded tags so historical and recent dates both resolve seamlessly.</p></li>
+<li><p>Updated <code><a href="../reference/get_page_info_db.html">get_page_info_db()</a></code> to read from the active <code>PageInfo</code> release before falling back to the May 2025 <code>MetaPageInfos</code> archive.</p></li>
+</ul></div>
+</div>
+    <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.0.11" id="metatargetr-0011">metatargetr 0.0.11<a class="anchor" aria-label="anchor" href="#metatargetr-0011"></a></h2>
 <div class="section level3">
 <h3 id="bug-fixes-0-0-11">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-0-11"></a></h3>
