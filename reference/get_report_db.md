@@ -46,7 +46,7 @@ report_data <- get_report_db(
   verbose = TRUE
 )
 #> Constructed URL: https://github.com/favstats/meta_ad_reports/releases/download/DE-last_30_days/2024-12-25.rds
-#> Downloading to temporary file: /tmp/Rtmp3eGr2H/file1a766fb23271.rds
+#> Downloading to temporary file: /tmp/Rtmpjau2xG/file1a3a12627088.rds
 #> File successfully downloaded.
 #> Data successfully read from the RDS file.
 #> Temporary file deleted.
